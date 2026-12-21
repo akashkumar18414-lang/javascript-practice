@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=Formayt">
+    <title>String Format </title>
+    <script>
+        function Register_clicked(event) {
+            event.preventDefault();
+            let input_value = document.getElementById("Username_value").value;
+            let password_value = document.getElementById("password_value").value;
+            let userError = document.getElementById("userError");
+            let password_error = document.getElementById("password_error");
+
+            if(input_value.trim() == "")
+        {
+            userError.innerHTML="User name Required";
+            userError.style.color = "red";
+        }
+        if (password_value == "") {
+                passwordError.innerHTML = "Password required";
+                passwordError.style.color = "red";
+            }
+        }
+        function varifyUserName()
+        {
+            let input_value = document.getElementById("user_value").value;
+            let userError = document.getElementById("userError");
+            let registerButton = document.getElementById("registerButton");
+            if(input_value.trim()=="")
+        {
+            userError.innerHTML = "User name reauired";
+            userError.style.color = "red";
+            registerButton.disabled = true;
+        }
+        else 
+        {
+            userError.innerHTML="";
+            registerButton.disabled = false;
+        }
+
+        }
+        function verifyMobile()
+        {
+            let password = document.getElementById("password_value").value;
+            let passwordError = document.getElementById("password_eror");
+            // Password must contain uppercase, lowercase,
+            // number and special character.
+            let regExp = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[@$!%*?&]).{8,}$/;
+         
+           if (password.match(regExp)) {
+                passwordError.innerHTML = "Strong password";
+                passwordError.style.color = "green";
+            }
+            else {
+                if (password.length < 4) {
+                    passwordError.innerHTML = "Poor password";
+                    passwordError.style.color = "red";
+                }
+                else {
+                    passwordError.innerHTML = "Weak password";
+                    passwordError.style.color = "orange";
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <form>
+        <div>
+    <label>UserName : </label>
+    <input id="UserName_value" type="text" onblur="varifyUserName()">
+    <div id="userError"></div>
+   </div>
+   <br>
+        <div>
+            <label> Password: </label>
+            <input id="Password_value" type="password"
+            onkeyup="verifyMobile()">
+            <div id = "password_error"></div>
+        </div>
+        <br>
+        <div>
+            <button id ="registerButton" type="submit"> Sumbit\</button>
+        </div>
+    </form>
+    
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript charAt() Example</title>
+</head>
+<body>
+
+  <h2>JavaScript charAt() Demo</h2>
+  <p>Original String: <strong id="word">AmarPratap</strong></p>
+
+  <!-- Input to pick an index -->
+  <label for="indexInput">Enter an index (0 to 9): </label>
+  <input type="number" id="indexInput" value="0" min="0" max="15">
+  <button onclick="showCharacter()">Get Character</button>
+
+  <!-- Area to display the result -->
+  <p id="result">Character at index 0 is: <strong>J</strong></p>
+
+  <script>
+    function showCharacter() {
+      // 1. Get the text string
+      const text = document.getElementById("word").innerText;
+      
+      // 2. Get the index number entered by the user
+      const index = document.getElementById("indexInput").value;
+      
+      // 3. Use charAt() to find the character at that position
+      const character = text.charCodeAt(index);
+      
+
+      // 4. Display the result
+      const resultElement = document.getElementById("result");
+      if (character === "") {
+        resultElement.innerHTML = `Index ${index} is out of range (returns an empty string <code>""</code>).`;
+      } else {
+        resultElement.innerHTML = `Character at index ${index} is: <strong>${character}</strong>`;
+      }
+    }
+  </script>
+
+</body>
+</html>
