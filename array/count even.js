@@ -12,3 +12,4 @@ for(let i = 0;i<arr.length;i++)
 }
 console.log("printing odd array",oddarr)
 console.log("printing even array",even)
+console.log("git push by amarrrrrr")
